@@ -28,9 +28,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace 2>&1 | tail -n 200
       - name: Build Release APK
-        run: gradle assembleRelease --stacktrace
+        run: gradle assembleRelease --stacktrace 2>&1 | tail -n 200
       - name: Rename release APK
         run: |
           cd app/build/outputs/apk/release
