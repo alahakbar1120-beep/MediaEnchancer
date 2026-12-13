@@ -7,6 +7,9 @@ on:
   release:
     types: [published]
 
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,15 +21,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-          packages: |
-            platforms;android-34
-            build-tools;34.0.0
-            platform-tools
-      - name: Accept remaining SDK licenses
-        run: yes | sdkmanager --licenses || true
+        run: |
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
       - name: Build Debug APK
