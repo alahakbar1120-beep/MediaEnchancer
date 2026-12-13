@@ -19,12 +19,25 @@ jobs:
           java-version: 17
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
+            platform-tools
+      - name: Accept remaining SDK licenses
+        run: yes | sdkmanager --licenses || true
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
       - name: Build Release APK
         run: gradle assembleRelease --stacktrace
+      - name: Rename release APK
+        run: |
+          cd app/build/outputs/apk/release
+          f=$(ls *.apk | head -1)
+          mv "$f" PhotoEnhancer-1.0.0.apk
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -35,7 +48,7 @@ jobs:
       - name: Create source zip
         run: |
           cd ..
-          zip -r MediaEnchancer-Source.zip MediaEnchancer -x "*/build/*" -x "*/.gradle/*"
+          zip -r MediaEnchancer-Source.zip MediaEnchancer -x "*/build/*" -x "*/.gradle/*" -x "*/node_modules/*"
       - name: Attach to release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
