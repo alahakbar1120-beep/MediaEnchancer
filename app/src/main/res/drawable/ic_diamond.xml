@@ -3,25 +3,13 @@
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
-    <!-- center, largest -->
+    <!-- central tall diamond -->
     <path android:fillColor="#FFFFFF" android:fillAlpha="1.0"
-        android:pathData="M24,15 L33,24 L24,33 L15,24 Z" />
-    <!-- ring 1: medium diamonds at diagonals -->
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.85"
-        android:pathData="M16,11 L20,16 L16,21 L12,16 Z" />
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.85"
-        android:pathData="M32,11 L36,16 L32,21 L28,16 Z" />
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.85"
-        android:pathData="M32,27 L36,32 L32,37 L28,32 Z" />
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.85"
-        android:pathData="M16,27 L20,32 L16,37 L12,32 Z" />
-    <!-- ring 2: small diamonds at cardinals -->
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.6"
-        android:pathData="M24,6 L26,8 L24,10 L22,8 Z" />
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.6"
-        android:pathData="M40,22 L42,24 L40,26 L38,24 Z" />
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.6"
-        android:pathData="M24,38 L26,40 L24,42 L22,40 Z" />
-    <path android:fillColor="#FFFFFF" android:fillAlpha="0.6"
-        android:pathData="M8,22 L10,24 L8,26 L6,24 Z" />
+        android:pathData="M24,4 L34,24 L24,44 L14,24 Z" />
+    <!-- small diamond, left -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.75"
+        android:pathData="M10,20 L14,24 L10,28 L6,24 Z" />
+    <!-- small diamond, right -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.75"
+        android:pathData="M38,20 L42,24 L38,28 L34,24 Z" />
 </vector>
