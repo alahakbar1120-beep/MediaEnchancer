@@ -279,7 +279,11 @@ fun BeforeAfterSlider(before: Uri, after: Uri) {
                 .fillMaxSize()
                 .drawWithContent {
                     val clipW = size.width * fraction
-                    clipRect(right = clipW) { this@drawWithContent.drawContent() }
+                    val canvas = drawContext.canvas
+                    canvas.save()
+                    canvas.clipRect(0f, 0f, clipW, size.height)
+                    drawContent()
+                    canvas.restore()
                 }
         )
         // divider line
