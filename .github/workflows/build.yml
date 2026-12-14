@@ -31,9 +31,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace 2>&1 | tail -n 200
+        run: gradle assembleDebug > /tmp/debug.log 2>&1 || { echo "BUILD FAILED"; tail -n 80 /tmp/debug.log; exit 1; }
       - name: Build Release APK
-        run: gradle assembleRelease --stacktrace 2>&1 | tail -n 200
+        run: gradle assembleRelease > /tmp/release.log 2>&1 || { echo "BUILD FAILED"; tail -n 80 /tmp/release.log; exit 1; }
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -48,9 +48,9 @@ jobs:
       - name: Find APKs
         run: |
           echo "All APK files:"
-          find . -name '*.apk' -print || true
+          find . -name '*.apk' -print
           echo "Release dir:"
-          ls -la app/build/outputs/apk/release/ || true
+          ls -la app/build/outputs/apk/release/
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
