@@ -4,15 +4,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val LightColors = lightColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color(0xFFB0B0B0),
-    onBackground = Color.Black,
-    surface = Color(0xFFC0C0C0),
-    onSurface = Color.Black
-)
-
 private val DarkColors = darkColorScheme(
     primary = Color.White,
     onPrimary = Color.Black,
@@ -23,7 +14,6 @@ private val DarkColors = darkColorScheme(
 )
 
 @Composable
-fun MediaEnchancerTheme(darkTheme: Boolean = false, content: @Composable () -> Unit) {
-    val colors = if (darkTheme) DarkColors else LightColors
-    MaterialTheme(colorScheme = colors, typography = Typography(), content = content)
+fun MediaEnchancerTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = DarkColors, typography = Typography(), content = content)
 }
