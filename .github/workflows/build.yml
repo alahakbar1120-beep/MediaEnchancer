@@ -26,8 +26,8 @@ jobs:
       - name: Set up Android SDK
         run: |
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --quiet "platforms;android-34" "build-tools;34.0.0" "platform-tools"
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
       - name: Build Debug APK
@@ -45,6 +45,12 @@ jobs:
         run: |
           cd ..
           zip -r MediaEnchancer-Source.zip MediaEnchancer -x "*/build/*" -x "*/.gradle/*" -x "*/node_modules/*"
+      - name: List release APK
+        run: |
+          echo "Release APK dir contents:"
+          ls -la app/build/outputs/apk/release/
+          echo "Found APKs:"
+          find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
