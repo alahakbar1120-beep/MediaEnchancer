@@ -45,12 +45,10 @@ jobs:
         run: |
           cd ..
           zip -r MediaEnchancer-Source.zip MediaEnchancer -x "*/build/*" -x "*/.gradle/*" -x "*/node_modules/*"
-      - name: List release APK
+      - name: Find APKs
         run: |
-          echo "Release APK dir contents:"
-          ls -la app/build/outputs/apk/release/
-          echo "Found APKs:"
-          find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print
+          echo "All APK files:"
+          find . -name '*.apk' -print || true
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
